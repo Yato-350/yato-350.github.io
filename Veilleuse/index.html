@@ -1,0 +1,403 @@
+<!doctype html>
+<!--
+  The page of Veilleuse, at the address the game itself had until 2.2: the game is heading to Steam and its own
+  repository is private; this public one only holds the page. French by default, English for a browser that is not
+  in French or with ?lang=en, like the game. Keep sw.js: it removes the offline copy that visits before 2.3.0 kept.
+  When the Steam page exists: a « Ajouter à ma liste de souhaits » / "Add to your wishlist" link under the title
+  screen, to https://store.steampowered.com/app/<AppID>/.
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Veilleuse — bientôt sur Steam</title>
+    <meta
+      name="description"
+      content="Veilleuse, un RPG en pixel art triste et tendre, qui fait peur parfois. Bientôt sur Steam. A sad, tender, sometimes frightening pixel-art RPG, coming soon to Steam."
+    />
+    <meta name="theme-color" content="#0d0a14" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content="Veilleuse" />
+    <meta property="og:description" content="Fais de beaux rêves. Un RPG en pixel art, bientôt sur Steam." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yato-350.github.io/Veilleuse/" />
+    <meta property="og:image" content="https://yato-350.github.io/Veilleuse/icons/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" hreflang="fr" href="https://yato-350.github.io/Veilleuse/?lang=fr" />
+    <link rel="alternate" hreflang="en" href="https://yato-350.github.io/Veilleuse/?lang=en" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <script>
+      // The language, before the page is drawn: ?lang=, or the browser's, the way the game picks it.
+      (function () {
+        var q = new URLSearchParams(location.search).get('lang');
+        var l = q === 'fr' || q === 'en' ? q : /^fr\b/i.test(navigator.language || 'fr') ? 'fr' : 'en';
+        document.documentElement.lang = l;
+        if (l === 'en') document.title = 'Veilleuse — coming soon to Steam';
+      })();
+    </script>
+    <style>
+      :root {
+        --night: #0d0a14;
+        --panel: #151020;
+        --cream: #fff3cf;
+        --moon: #ffe991;
+        --lilac: #d4b8f0;
+        --mist: #d8cfe0;
+        --dim: #a596bd;
+        --dream: #f8b6cf;
+        --thread: #ff4a5a;
+        --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'URW Palladio L', P052, 'Book Antiqua', Georgia, serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: var(--night);
+        color-scheme: dark;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--night);
+        color: var(--cream);
+        font: 1.1875rem/1.7 var(--serif);
+      }
+      /* One copy of each text per language; the other one is hidden. */
+      html[lang='fr'] [data-l='en'],
+      html[lang='en'] [data-l='fr'] {
+        display: none !important;
+      }
+      a {
+        color: var(--moon);
+      }
+      a:focus-visible {
+        outline: 2px solid var(--moon);
+        outline-offset: 3px;
+      }
+      .px {
+        image-rendering: crisp-edges;
+        image-rendering: pixelated;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      .top {
+        display: flex;
+        justify-content: flex-end;
+        max-width: 1312px;
+        margin: 0 auto;
+        padding: 10px 16px;
+      }
+      .top a {
+        color: var(--lilac);
+        font-size: 1rem;
+        text-decoration: none;
+        padding: 4px 2px;
+        border-bottom: 1px solid transparent;
+      }
+      .top a:hover {
+        border-bottom-color: currentColor;
+      }
+
+      /* The title screen, as the game draws it (320×180), four times its size at most: the screen lights the room. */
+      .hero {
+        max-width: 1312px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      .hero img {
+        display: block;
+        width: 100%;
+        height: auto;
+        box-shadow: 0 0 140px rgba(154, 123, 208, 0.16);
+      }
+      /* On a phone, the edges of the window go: the logo, the moon, the nightlight, Dodo and the menu line stay, half as
+         big again. */
+      @media (max-width: 640px) {
+        .hero img {
+          aspect-ratio: 4 / 3;
+          object-fit: cover;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .hero img {
+          animation: wake 1.4s ease-out both;
+        }
+      }
+      @keyframes wake {
+        from {
+          opacity: 0;
+        }
+      }
+
+      /* The words, sewn to the page with the game's red thread. */
+      .seam {
+        position: relative;
+        max-width: calc(36rem + 16px + 1.75rem + 16px);
+        margin: 4rem auto;
+        padding: 0 16px 0 calc(16px + 1.75rem);
+      }
+      .seam::before {
+        content: '';
+        position: absolute;
+        left: 16px;
+        top: 0.45em;
+        bottom: 0.45em;
+        width: 2px;
+        background: repeating-linear-gradient(to bottom, var(--thread) 0 9px, transparent 9px 17px);
+      }
+      .seam p {
+        margin: 0 0 1.1em;
+        text-wrap: pretty;
+      }
+      .seam p:last-child {
+        margin-bottom: 0;
+      }
+      .lede {
+        font-size: 1.625rem;
+        line-height: 1.35;
+        color: var(--moon);
+        text-wrap: balance;
+      }
+      blockquote {
+        margin: 0 0 1.1em;
+        color: var(--dream);
+        font-style: italic;
+      }
+
+      .shots {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        max-width: 1312px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      .shots figure {
+        margin: 0;
+      }
+      .shots img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .shots figcaption {
+        margin-top: 0.4rem;
+        color: var(--dim);
+        font-size: 1rem;
+      }
+      @media (max-width: 640px) {
+        .shots {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* The game's own warning screen: its words, its colours. */
+      .warning {
+        width: min(36rem, calc(100% - 32px));
+        margin: 4.5rem auto 0;
+        padding: 1.25rem 1.5rem 1.4rem;
+        background: var(--panel);
+        border: 1px solid #33284a;
+        border-radius: 3px;
+      }
+      .warning h2 {
+        margin: 0 0 0.5rem;
+        color: var(--cream);
+        font-size: 1.1875rem;
+        font-weight: 600;
+      }
+      .warning p {
+        margin: 0;
+        color: var(--mist);
+        font-size: 1.0625rem;
+        line-height: 1.6;
+      }
+      .warning p + p {
+        margin-top: 0.75rem;
+        color: var(--moon);
+      }
+
+      footer {
+        padding: 3rem 16px 3.5rem;
+        color: var(--dim);
+        font-size: 0.9375rem;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="top">
+      <a data-l="fr" lang="en" hreflang="en" href="?lang=en">English</a>
+      <a data-l="en" lang="fr" hreflang="fr" href="?lang=fr">Français</a>
+    </nav>
+
+    <main>
+      <h1 class="sr">Veilleuse</h1>
+
+      <div class="hero">
+        <img
+          class="px"
+          data-l="fr"
+          src="titre-fr.png"
+          width="320"
+          height="180"
+          alt="L'écran titre de Veilleuse : une fenêtre la nuit, la lune, la ville, la veilleuse sur le rebord et Dodo, le mouton en peluche. Au menu, une seule ligne : Bientôt sur Steam."
+        />
+        <img
+          class="px"
+          data-l="en"
+          src="titre-en.png"
+          width="320"
+          height="180"
+          alt="The title screen of Veilleuse: a window at night, the moon, the city, the nightlight on the sill and Dodo, the stuffed sheep. The menu has a single line: Coming soon to Steam."
+        />
+      </div>
+
+      <div class="seam">
+        <p class="lede" data-l="fr">Un RPG en pixel art, triste et tendre, qui fait peur parfois.</p>
+        <p class="lede" data-l="en">A sad, tender, sometimes frightening pixel-art RPG.</p>
+
+        <p data-l="fr">
+          Noa, 14 ans, ne sort plus de sa chambre depuis un an. Il fait toujours nuit. Une nuit, Dodo, le mouton en
+          peluche, se met à parler :
+        </p>
+        <p data-l="en">
+          Noa is fourteen. He hasn't left his room in a year. It is always night. One night, Dodo, his stuffed sheep,
+          starts to talk:
+        </p>
+        <blockquote data-l="fr">« Tu ne dors pas ? Viens. Je connais un endroit où personne n'est jamais triste. »</blockquote>
+        <blockquote data-l="en">“Can't sleep? Come. I know a place where no one is ever sad.”</blockquote>
+        <p data-l="fr">
+          Sous le lit s'ouvre le Pays de Coton, un monde dessiné aux crayons de couleur où Mina, sa petite sœur, est là,
+          comme si rien ne s'était passé. Chaque nuit, Noa s'enfonce un peu plus loin dans le rêve. Chaque matin,
+          l'appartement est un peu plus sombre, et la porte de la chambre de Mina reste fermée.
+        </p>
+        <p data-l="en">
+          Under the bed lies Cottonland, a world drawn in colored pencil, where Mina, his little sister, is waiting, as
+          if nothing had happened. Every night, Noa goes a little deeper into the dream. Every morning, the apartment is
+          a little darker, and the door to Mina's room stays shut.
+        </p>
+      </div>
+
+      <section class="shots" aria-label="Captures d'écran" data-l="fr">
+        <figure>
+          <img class="px" src="shots/pays-de-coton.png" width="320" height="180" loading="lazy" alt="Noa et Mina traversent un pont de bois au Pays de Coton." />
+          <figcaption>Le Pays de Coton</figcaption>
+        </figure>
+        <figure>
+          <img class="px" src="shots/hopital-de-papier.png" width="320" height="180" loading="lazy" alt="Le hall de l'Hôpital de Papier, éclairé par des néons." />
+          <figcaption>L'Hôpital de Papier</figcaption>
+        </figure>
+        <figure>
+          <img class="px" src="shots/maison-cousue.png" width="320" height="180" loading="lazy" alt="La Maison Cousue : l'appartement en maison de poupée, tout en feutre cousu de rouge." />
+          <figcaption>La Maison Cousue</figcaption>
+        </figure>
+        <figure>
+          <img class="px" src="shots/ventre-de-dodo.png" width="320" height="180" loading="lazy" alt="Le Ventre de Dodo : une grotte de coton jauni, une passerelle de fil rouge, des épingles plantées et Chaussette." />
+          <figcaption>Le Ventre de Dodo</figcaption>
+        </figure>
+      </section>
+      <section class="shots" aria-label="Screenshots" data-l="en">
+        <figure>
+          <img class="px" src="shots/pays-de-coton.png" width="320" height="180" loading="lazy" alt="Noa and Mina cross a wooden bridge in Cottonland." />
+          <figcaption>Cottonland</figcaption>
+        </figure>
+        <figure>
+          <img class="px" src="shots/hopital-de-papier.png" width="320" height="180" loading="lazy" alt="The lobby of the Paper Hospital, lit by neon tubes." />
+          <figcaption>The Paper Hospital</figcaption>
+        </figure>
+        <figure>
+          <img class="px" src="shots/maison-cousue.png" width="320" height="180" loading="lazy" alt="The Sewn House: the apartment as a dollhouse, all felt stitched with red." />
+          <figcaption>The Sewn House</figcaption>
+        </figure>
+        <figure>
+          <img class="px" src="shots/ventre-de-dodo.png" width="320" height="180" loading="lazy" alt="Inside Dodo: a cave of yellowed cotton, a walkway of red thread, stuck pins and Sockette." />
+          <figcaption>Inside Dodo</figcaption>
+        </figure>
+      </section>
+
+      <div class="seam">
+        <p data-l="fr">
+          Les combats se jouent au tour par tour, avec des esquives en temps réel, et les mots y comptent plus que les
+          coups. Chaque mot écrit change la couleur de ton cœur, et ce qui a la même couleur que lui te traverse sans te
+          blesser.
+        </p>
+        <p data-l="en">
+          Battles are turn-based, with real-time dodging, and words matter more than blows. Every word you write changes
+          the color of your heart, and whatever shares its color passes through you without hurting you.
+        </p>
+        <p data-l="fr">
+          Six chapitres de rêve, quatre nuits dans l'appartement et cinq fins, dont une secrète. Environ quatre heures de
+          jeu, en français ou en anglais, au clavier ou à la manette.
+        </p>
+        <p data-l="en">
+          Six dream chapters, four nights in the apartment and five endings, one of them secret. About four hours long,
+          in English or French, with a keyboard or a controller.
+        </p>
+      </div>
+
+      <aside class="warning" data-l="fr">
+        <h2>Avant de jouer</h2>
+        <p>
+          Veilleuse parle du deuil, de la maladie et de la mort d'un enfant, de la culpabilité, du repli sur soi et de
+          pensées sombres. Le jeu contient de l'horreur psychologique, des images inquiétantes (poupées et peluches
+          décousues, encre qui coule comme du sang), de faux plantages et des effets visuels qui peuvent perturber. Il
+          n'est pas adapté aux jeunes enfants ni aux personnes facilement impressionnables.
+        </p>
+        <p>Si tu traverses un moment difficile, tu n'es pas seul·e : en France, le 3114 répond gratuitement, jour et nuit.</p>
+      </aside>
+      <aside class="warning" data-l="en">
+        <h2>Before you play</h2>
+        <p>
+          Veilleuse deals with grief, with the illness and death of a child, with guilt, withdrawal and dark thoughts.
+          The game contains psychological horror, unsettling images (unstitched dolls and plushies, ink that runs like
+          blood), fake crashes and visual effects that may be upsetting. It is not suitable for young children or for
+          people who are easily upset.
+        </p>
+        <p>
+          If you are going through a hard time, you are not alone: call or text 988 (US &amp; Canada) or Samaritans on
+          116 123 (UK &amp; Ireland), free, day and night.
+        </p>
+      </aside>
+    </main>
+
+    <footer>
+      <span data-l="fr">Veilleuse © 2026. Fais de beaux rêves.</span>
+      <span data-l="en">Veilleuse © 2026. Sweet dreams.</span>
+    </footer>
+
+    <script>
+      // The game used to live at this address, kept for offline play by a service worker.
+      // It has left, and nobody should keep a playable copy from here. While the old worker runs this page, it would
+      // fill its cache again: so the page asks it to update, and the new sw.js takes its place, empties the game's
+      // caches, removes itself and reloads the page. Without a worker, the page empties what is left.
+      (function () {
+        var scope = new URL('./', location.href).href;
+        function clear() {
+          if (!window.caches) return;
+          caches.keys().then(function (keys) {
+            keys.forEach(function (k) {
+              if (k.indexOf('veilleuse-') === 0) caches.delete(k);
+            });
+          });
+        }
+        if (!('serviceWorker' in navigator)) return clear();
+        navigator.serviceWorker.getRegistrations().then(function (all) {
+          var old = all.filter(function (r) {
+            return r.scope === scope;
+          })[0];
+          if (old) old.update().catch(function () {});
+          else clear();
+        });
+      })();
+    </script>
+  </body>
+</html>
